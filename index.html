@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>איפה חניתי</title>
+<meta name="claude:search" content="Hebrew right-to-left phone app for remembering where the car is parked. One tap records when, and where the browser allows it the location; then street, a note, a photo, floor and bay number can be added. Shows an illustrated street or garage, opens Maps, and keeps past spots. Also: find my car, parking reminder.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="איפה חניתי">
+<!--site--><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><!--/site-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f1,#15181d);--ink:light-dark(#14202f,#f2f3f0);--soft:light-dark(#525c68,#b3bac2);--field:light-dark(#fff,#20252c);--line:light-dark(#8a929b,#66707c);--blue:#0b4db0;--link:light-dark(#0b4db0,#9cc2ff);--yel:#ffd21f;--red:light-dark(#a81e1e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Secular One",Arial,sans-serif;font-weight:400;line-height:1.1;margin:0}
+.wrap{max-width:560px;margin:auto;padding-inline:20px}
+header{background:var(--blue);color:#fff;padding-top:22px}
+header h1{font-size:34px}
+#sub{margin:4px 0 18px;min-height:1.5em}
+.scene{display:block;width:100%;max-width:640px;height:auto;margin:auto}
+.scene text{font-family:"Secular One",Arial,sans-serif;text-anchor:middle;direction:ltr;unicode-bidi:plaintext}
+main{padding-block:22px 48px}
+button,.btn{font:700 18px/1.2 Assistant,Arial,sans-serif;min-height:52px;border-radius:10px;border:2px solid var(--line);background:var(--field);color:var(--ink);padding:10px 18px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.go{width:100%;background:var(--yel);border-color:var(--yel);color:#14202f}
+#park{min-height:92px;font:400 30px "Secular One",Arial,sans-serif}
+.row{display:flex;gap:10px;margin-top:12px}.row>*{flex:1}
+#state{color:var(--soft);font-size:15px;margin:10px 0 0;min-height:1.5em}#state.bad{color:var(--red);font-weight:700}
+label,.lab{display:block;font-weight:700;margin:20px 0 6px}
+input,textarea{width:100%;font:400 18px Assistant,Arial,sans-serif;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);min-height:52px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.chips button{min-width:48px;min-height:46px;padding:6px 12px}.chips [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#pic{width:100%;border-radius:10px;display:block;margin-bottom:10px}
+.file{position:relative}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}.file:focus-within{outline:3px solid var(--link)}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:8px}summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--link)}summary::before{content:"+";font-size:24px;margin-inline-end:10px}details[open] summary::before{content:"\2212"}
+#tip{background:var(--field);border:2px solid var(--blue);border-radius:10px;padding:14px 16px;margin-bottom:18px}#tip p{margin:4px 0 0}
+section h2{font-size:24px;margin-top:40px}
+#hist{list-style:none;padding:0;margin:8px 0}#hist li{padding:14px 0;border-bottom:1px solid var(--line)}
+#hist b{display:block}#hist span{color:var(--soft);font-size:15px}
+#hist div{display:flex;gap:18px}#hist button{min-height:44px;border:0;background:none;padding:0;color:var(--link);font-size:16px}
+</style></head><body>
+<header><div class="wrap"><h1>איפה חניתי</h1><p id="sub">אין כרגע חנייה שמורה</p></div>
+<svg class="scene" viewBox="0 0 400 210" role="img" aria-label="איור של מקום החנייה" id="scene">
+<g id="street"><path d="M0 0h400v210H0z" fill="#a9d8ee"/><path d="M0 48h92v100H0z" fill="#e9dcc3"/><path d="M78 48h14v100H78z" fill="#cdbd9f"/><path d="M92 24h104v124H92z" fill="#f6f1e6"/><path d="M180 24h16v124h-16z" fill="#d9d1c0"/><path d="M288 40h112v108H288z" fill="#efc9a6"/>
+<path d="M14 62h20v24H14zM46 62h20v24H46zM14 100h20v24H14zM46 100h20v24H46zM106 40h24v22h-24zM144 40h24v22h-24zM106 76h24v22h-24zM144 76h24v22h-24zM304 58h24v24h-24zM344 58h24v24h-24z" fill="#4f7f9b"/><path d="M104 62h28v5h-28zM142 62h28v5h-28zM104 98h28v5h-28zM142 98h28v5h-28zM302 82h28v5h-28zM342 82h28v5h-28z" fill="#fff"/><path d="M126 114h24v34h-24z" fill="#0b4db0"/>
+<path d="M0 146h400v14H0z" fill="#d6d3ca"/><path d="M0 160h400v6H0z" fill="#fff"/><path d="M0 160h40v6H0zM80 160h40v6H80zM160 160h40v6h-40zM240 160h40v6h-40zM320 160h40v6h-40z" fill="#0b4db0"/><path d="M0 166h400v44H0z" fill="#5d6569"/><path d="M20 198h50v4H20zM120 198h50v4h-50zM220 198h50v4h-50z" fill="#f4f4f1"/>
+<path d="M229 70h6v88h-6z" fill="#7b8387"/><rect x="204" y="22" width="56" height="56" rx="7" fill="#fff"/><rect x="208" y="26" width="48" height="48" rx="5" fill="#0b4db0"/><text x="232" y="64" font-size="40" fill="#fff">P</text></g>
+<g id="garage"><rect width="400" height="210" fill="#c9ccca"/><rect width="400" height="26" fill="#8d9391"/><path d="M0 26h400v10H0z" fill="#aab0ad"/>
+<path d="M0 158h400v52H0z" fill="#747b7c"/><path d="M30 210 62 158h6L42 210zM338 158h-6l26 52h12z" fill="#f4f4f1"/>
+<path d="M260 158h50l50 52H262z" fill="#5f6667"/>
+<path d="M132 26h128v144H132z" fill="#ecedea"/><path d="M236 26h24v144h-24z" fill="#cfd2cf"/>
+<path d="M132 118h128v36H132z" fill="#ffd21f"/><path d="M236 118h24v36h-24z" fill="#dfb400"/><text id="pf" x="184" y="94" font-size="62" fill="#0b4db0">P</text><text id="ps" x="184" y="145" font-size="25" fill="#14202f"></text></g>
+<g id="car"><path d="M284 168q-2-22 14-25l12-19q4-6 12-6h34q8 0 13 6l13 19q15 3 14 25z" fill="#c9262c"/><path d="m315 141 8-13q2-3 6-3h22q4 0 6 3l9 13z" fill="#bfe0ee"/><path d="M284 160h112v14H284z" fill="#9d171d"/><rect x="290" y="168" width="20" height="16" rx="4" fill="#1b1f24"/><rect x="370" y="168" width="20" height="16" rx="4" fill="#1b1f24"/><circle cx="299" cy="153" r="5" fill="#fff3bd"/><circle cx="381" cy="153" r="5" fill="#fff3bd"/></g></svg></header>
+<main class="wrap">
+<div id="tip" hidden><b>קודם מוסיפים למסך הבית</b><p>לוחצים על כפתור השיתוף של Safari, בוחרים "הוספה למסך הבית" ופותחים מהסמל החדש. חנייה שנשמרת כאן בדפדפן לא תופיע שם.</p></div>
+<div id="free"><button class="go" id="park">חניתי כאן</button></div>
+<div id="on" hidden>
+<a class="btn go" id="nav" target="_blank" rel="noopener" hidden>לרכב שלי במפות</a>
+<button id="reloc" style="width:100%;margin-top:12px" hidden>עדכון המיקום, אני ליד הרכב</button>
+<div class="row"><button id="done">מצאתי את הרכב</button><button id="again">חניתי במקום חדש</button></div></div>
+<p id="state" role="status"></p>
+<div id="form" hidden>
+<label for="place">רחוב ומספר</label><input id="place" placeholder="למשל דיזנגוף 50, תל אביב" autocomplete="off" maxlength="300">
+<label for="note">הערה</label><textarea id="note" rows="2" placeholder="למשל מול המכולת, בצד ימין" maxlength="500"></textarea>
+<div class="lab">תמונה של המקום</div><img id="pic" alt="התמונה ששמרת מהחנייה" hidden>
+<div class="row" style="margin-top:0"><div class="btn file"><span id="ptxt">צילום תמונה</span><input type="file" id="photo" accept="image/*" aria-label="צילום תמונה"></div><button id="nopic" hidden>הסרת התמונה</button></div>
+<details id="gar"><summary>חניתי בחניון</summary>
+<div class="lab" id="fl">קומה</div><div class="chips" id="chips" role="group" aria-labelledby="fl"></div>
+<input id="floor" aria-label="קומה אחרת" placeholder="קומה או אזור, למשל 2- כחול" autocomplete="off" maxlength="40">
+<label for="spot">מספר חנייה</label><input id="spot" placeholder="למשל 214" autocomplete="off" maxlength="30">
+</details></div>
+<section id="past" hidden><h2>חניות קודמות</h2><ul id="hist"></ul></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),KEY='parking-v1',F=['floor','spot','place','note'];
+const hosted=!!window.claude;            // בתוך Claude אין גישה למיקום; באתר רגיל יש
+const canGPS=!hosted&&'geolocation'in navigator;
+let S={},db=null,assets=null,busy=false,msg='',bad=false,shownPic='',shownG='',watch=null;
+try{S=JSON.parse(localStorage[KEY]||'{}')||{}}catch{}
+// S: id -> {d:data, dirty, rev, gone}
+const keep=()=>{try{localStorage[KEY]=JSON.stringify(S);return true}catch{return false}};
+const list=()=>Object.entries(S).filter(([,x])=>!x.gone).sort((a,b)=>b[1].d.at-a[1].d.at);
+const cur=()=>list().find(([,x])=>!x.d.ended);
+let timer;
+function touch(id,patch){const x=S[id];Object.assign(x.d,patch);x.dirty=true;x.rev=(x.rev||0)+1;const ok=keep();
+ if(!hosted){ok?say('נשמר בטלפון הזה'):say('לא ניתן לשמור בטלפון הזה. כדאי לרשום את החנייה במקום אחר',true)}else{say('שומר…');clearTimeout(timer);timer=setTimeout(flush,500)}draw()}
+function say(t,b=false){msg=t;bad=b;$('state').textContent=t;$('state').className=b?'bad':''}
+const limit=(p,ms=15000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error('timeout')),ms))]);
+async function flush(){
+ if(!db||busy)return;busy=true;let wrote=false;
+ try{let e;while(e=Object.entries(S).find(([,x])=>x.dirty)){const[id,x]=e,rev=x.rev,ref=db.doc('spots/'+id);
+  if(x.gone){await limit(ref.delete());if(x.d.photo&&assets)await limit(assets.delete(x.d.photo)).catch(()=>{});delete S[id];keep();wrote=true;continue}
+  if(x.d.photoData){if(!assets)throw Error('no assets');const src=x.d.photoData,a=await limit(assets.upload(toBlob(src)),40000);
+   if(x.d.photoData===src){x.d.photo=a.id;delete x.d.photoData;keep()}}
+  const{photoData,...d}=x.d;await limit(ref.set(d));if(x.rev===rev&&!x.d.photoData)x.dirty=false;keep();wrote=true}
+  if(wrote)say('נשמר')}
+ catch(err){console.warn(err);say('עוד לא נשמר בחשבון. אנסה שוב כשתהיה קליטה, כדאי להשאיר את הדף פתוח',true);clearTimeout(timer);timer=setTimeout(flush,8000)}
+ busy=false;draw()}
+const toBlob=u=>{const b=atob(u.split(',')[1]);return new Blob([Uint8Array.from(b,c=>c.charCodeAt(0))],{type:'image/jpeg'})};
+const when=t=>new Date(t).toLocaleString('he-IL',{weekday:'long',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+function ago(t){const m=Math.max(0,Math.floor((Date.now()-t)/6e4)),h=Math.floor(m/60),d=Math.floor(h/24);
+ return m<1?'ממש עכשיו':m==1?'לפני דקה':m<60?`לפני ${m} דקות`:h==1?'לפני שעה':h==2?'לפני שעתיים':h<24?`לפני ${h} שעות`:d==1?'לפני יום':d==2?'לפני יומיים':`לפני ${d} ימים`}
+function mapURL(d){const p=(d.place||'').trim();if(d.lat!=null)return`https://maps.apple.com/?daddr=${+d.lat},${+d.lng}&dirflg=w`;
+ if(/^https:\/\/\S+$/.test(p))return p;return p?'https://maps.apple.com/?q='+encodeURIComponent(p):''}
+const lvl=['4-','3-','2-','1-','קרקע','1','2','3'];
+const ltr=s=>/^\d+-$/.test(s)?'\u2212'+s.slice(0,-1):s;
+$('chips').innerHTML=lvl.map(v=>`<button type="button" data-v="${v}" dir="ltr">${ltr(v)}</button>`).join('');
+const fit=(el,t,max,w)=>{el.textContent=t;el.setAttribute('font-size',Math.min(max,w/Math.max(1,t.length*.62)))};
+function draw(){
+ const c=cur(),d=c?.[1].d;$('free').hidden=!!c;$('on').hidden=$('form').hidden=!c;$('car').style.display=c?'':'none';$('reloc').hidden=!canGPS;const ing=!!(d?.floor||d?.spot);$('garage').style.display=ing?'':'none';$('street').style.display=ing?'none':'';if(ing&&shownG!==c[0]){shownG=c[0];$('gar').open=true}else if(!ing&&shownG&&shownG!==c?.[0]){shownG='';$('gar').open=false}
+ $('sub').textContent=d?`${ago(d.at)}, ${when(d.at)}`:'אין כרגע חנייה שמורה';
+ const f=d?ltr((d.floor||'').trim()):'';fit($('pf'),f||'P',62,92);fit($('ps'),d?(d.spot||'').trim():'',25,92);
+ for(const k of F){const v=d?.[k]||'';if(document.activeElement!==$(k)&&$(k).value!==v)$(k).value=v}
+ for(const b of $('chips').children)b.setAttribute('aria-pressed',d?.floor===b.dataset.v);
+ const u=d?mapURL(d):'';$('nav').hidden=!u;if(u)$('nav').href=u;
+ const p=d?.photoData||(d?.photo?'/_blob/'+d.photo:'');if(p!==shownPic){shownPic=p;p?$('pic').src=p:$('pic').removeAttribute('src')}
+ $('pic').hidden=$('nopic').hidden=!p;$('ptxt').textContent=p?'החלפת התמונה':'צילום תמונה';
+ const old=list().filter(([id])=>id!==c?.[0]);$('past').hidden=!old.length;
+ $('hist').replaceChildren(...old.slice(0,30).map(([id,{d}])=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span'),r=document.createElement('div');
+  b.textContent=[d.floor&&'קומה '+ltr(d.floor),d.spot&&'חנייה '+d.spot,d.place,!d.place&&d.lat!=null&&'מיקום שמור במפה'].filter(Boolean).join(', ')||d.note||'חנייה בלי פרטים';s.textContent=when(d.at);
+  for(const[t,a]of[['החזרה לחנייה הנוכחית','back'],['מחיקה','del']]){const x=document.createElement('button');x.textContent=t;x.dataset.a=a;x.dataset.id=id;r.append(x)}
+  li.append(b,s,r);return li}))}
+function endAll(){for(const[id,x]of list())if(!x.d.ended)touch(id,{ended:Date.now()})}
+function park(){endAll();const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);S[id]={d:{at:Date.now()}};touch(id,{});scrollTo({top:0});if(canGPS)locate(id)}
+// אוסף כמה מדידות ושומר את המדויקת ביותר
+function locate(id){if(watch)watch();const g=navigator.geolocation;let best=null,err=null,over=false;say('מאתר מיקום. כדאי להישאר ליד הרכב כמה שניות');
+ const stop=()=>{if(over)return;over=true;g.clearWatch(w);clearTimeout(t);watch=null;if(!S[id])return;const old=S[id].d.lat!=null;
+  if(best){const m=Math.round(best.accuracy);touch(id,{lat:best.latitude,lng:best.longitude,acc:m});
+   m>50?say(`המיקום נשמר, אבל בדיוק של כ-${m} מטר בלבד. כדאי לנסות שוב או לרשום את שם הרחוב`,true):say(`המיקום נשמר, בדיוק של כ-${m} מטר`)}
+  else say((old?'המיקום לא עודכן, והמיקום הקודם נשאר. ':'השעה נשמרה, אבל המיקום לא. ')+(err?.code===1?'צריך לאשר גישה למיקום בהגדרות האייפון, תחת פרטיות ואבטחה, שירותי מיקום, אתרי Safari':'אין כרגע קליטת מיקום. כדאי לרשום את שם הרחוב'),true)};
+ const w=g.watchPosition(p=>{if(!best||p.coords.accuracy<best.accuracy)best=p.coords;if(best.accuracy<=10)setTimeout(stop)},e=>{err=e;if(e.code===1)setTimeout(stop)},{enableHighAccuracy:true,timeout:15000,maximumAge:0}),t=setTimeout(stop,15000);watch=stop}
+$('reloc').onclick=()=>{const c=cur();if(c)locate(c[0])};
+$('park').onclick=$('again').onclick=park;
+$('done').onclick=()=>{watch?.();document.activeElement?.blur();const c=cur();if(c)touch(c[0],{ended:Date.now()});scrollTo({top:0})};
+for(const k of F)$(k).oninput=()=>{const c=cur();if(c)touch(c[0],{[k]:$(k).value})};
+$('chips').onclick=e=>{const v=e.target.dataset.v,c=cur();if(v&&c)touch(c[0],{floor:c[1].d.floor===v?'':v})};
+$('photo').onchange=async e=>{const f=e.target.files[0],c=cur();e.target.value='';if(!f||!c)return;const u=URL.createObjectURL(f);
+ try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1200/Math.max(i.naturalWidth,i.naturalHeight)),v=document.createElement('canvas');v.width=i.naturalWidth*k;v.height=i.naturalHeight*k;v.getContext('2d').drawImage(i,0,0,v.width,v.height);
+  if(S[c[0]])touch(c[0],{photoData:v.toDataURL('image/jpeg',.7)})}catch{say('לא הצלחתי לקרוא את התמונה. אפשר לנסות תמונה אחרת',true)}URL.revokeObjectURL(u)};
+$('nopic').onclick=()=>{const c=cur();if(!c)return;const o=c[1].d.photo;delete c[1].d.photoData;delete c[1].d.photo;touch(c[0],{});if(o&&assets)assets.delete(o).catch(()=>{})};
+$('hist').onclick=e=>{const{a,id}=e.target.dataset;if(!a||!S[id])return;if(a==='back'){endAll();delete S[id].d.ended;touch(id,{});scrollTo({top:0})}else{
+  if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='למחוק לתמיד?';return}
+  if(hosted){S[id].gone=true;touch(id,{})}else{delete S[id];keep();draw()}}};
+addEventListener('online',flush);document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();flush()}});setInterval(()=>{const c=cur();if(c)$('sub').textContent=`${ago(c[1].d.at)}, ${when(c[1].d.at)}`},30000);
+draw();
+if(!hosted){const home=navigator.standalone||matchMedia('(display-mode: standalone)').matches;$('tip').hidden=home||!/iPhone|iPad/.test(navigator.userAgent);
+ navigator.storage?.persist?.().catch(()=>{});if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if(hosted){say('טוען…');const t=setTimeout(()=>say('אין חיבור לחשבון כרגע. אפשר לשמור כאן, והחנייה תעלה כשתהיה קליטה',true),10000);
+ (async()=>{[db,assets]=await Promise.all([claude.use('db'),claude.use('assets')]);if(!db)return;
+ db.collection('spots').onSnapshot(q=>{if(!q.metadata?.fromCache){clearTimeout(t);const seen=new Set;for(const s of q.docs){seen.add(s.id);if(!S[s.id]?.dirty)S[s.id]={d:{...s.data()}}}
+   for(const id in S)if(!S[id].dirty&&!seen.has(id))delete S[id];keep();if(!Object.values(S).some(x=>x.dirty))say(cur()?'נשמר':'')}draw()},e=>{console.warn(e);clearTimeout(t);say('לא הצלחתי לטעון את החניות השמורות. כדאי לפתוח את הדף מחדש',true)});flush()})().catch(e=>{console.warn(e);say('אין חיבור לחשבון כרגע',true)})}
+}</script></body></html>
